@@ -39,6 +39,8 @@ const CreateAdvertiser = lazy(() => import("./components/Advertiser/CreateAdvert
 const CreatePublisher = lazy(() => import("./components/Publisher/CreatePublisher"));
 const Notification = lazy(() => import("./components/NotificationBar"));
 const Home = lazy(() => import("./layouts/Homepage"));
+const PublicHome = lazy(() => import("./pages/PublicHome"));
+const Privacy = lazy(() => import("./pages/Privacy"));
 const Conversion = lazy(() => import("./components/Publisher/Conversion"));
 const Createdeals = lazy(() => import("./components/Steptosell/Createdeals"));
 const Createoffer = lazy(() => import("./components/Steptosell/Createoffer"));
@@ -72,6 +74,8 @@ const AppRoutes = () => (
     <Suspense fallback={<PageLoader />}>
     <Routes>
       <Route path="/" element={<LoginForm />} />
+      <Route path="/home" element={<PublicHome />} />
+      <Route path="/privacy" element={<Privacy />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/publisherlogin" element={<PublisherLogin />} />
       <Route
