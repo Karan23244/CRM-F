@@ -1,0 +1,1 @@
+import{l as t}from"./index-BLRFddlS.js";const e=t("https://api.pidmetric.com",{transports:["websocket"],withCredentials:!0}),d=o=>{e.off("welcome"),e.off("pub_request_added"),e.off("adv_res_updated"),e.on("welcome",o),e.on("pub_request_added",o),e.on("adv_res_updated",o)};export{d as s};
