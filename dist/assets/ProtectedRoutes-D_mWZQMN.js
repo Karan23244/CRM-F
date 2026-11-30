@@ -1,0 +1,1 @@
+import{b as a,j as s,N as u,O as o}from"./index-CIS0A9Hb.js";const i=({allowedRoles:t})=>{const e=a(r=>r.auth.user);return e?(Array.isArray(e.role)?e.role.some(r=>t.includes(r)):t.includes(e.role))?s.jsx(o,{}):s.jsx(u,{to:"/",replace:!0}):s.jsx(u,{to:"/",replace:!0})};export{i as default};
