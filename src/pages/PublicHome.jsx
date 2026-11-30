@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "./pmhome.css";
+import PublicHeader from "./PublicHeader";
 
 const STEPS = [
   ["Publisher link clicked", "The campaign link sends the click to Pidmetric."],
@@ -15,6 +16,11 @@ const PublicHome = () => {
   const [stage, setStage] = useState(-1);
   const [playing, setPlaying] = useState(false);
   const reduced = useRef(false);
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
 
   useEffect(() => {
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -49,18 +55,7 @@ const PublicHome = () => {
 
   return (
     <div className="pm">
-      <header className="bar">
-        <div className="shell navbar">
-          <Link className="logo" to="/home" aria-label="Pidmetric home">
-            <img src="/logo.png" alt="Pidmetric" style={{ height: 48, width: "auto" }} />
-          </Link>
-          <nav className="navlinks" aria-label="Main navigation">
-            <a href="#how-it-works">How it works</a>
-            <Link to="/privacy">Privacy policy</Link>
-            <Link to="/">Login</Link>
-          </nav>
-        </div>
-      </header>
+      <PublicHeader onHome />
 
       <main id="top">
         <section className="hero">

@@ -1,1 +1,0 @@
-import{r as t}from"./index-BoNfHTYe.js";import{J as u}from"./SearchOutlined-Dmecon1_.js";function s(){}const c=t.createContext({add:s,remove:s});function l(n){const r=t.useContext(c),o=t.useRef(null);return u(e=>{if(e){const a=n?e.querySelector(n):e;r.add(a),o.current=a}else r.remove(o.current)})}export{l as u};

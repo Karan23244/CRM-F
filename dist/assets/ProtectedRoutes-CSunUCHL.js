@@ -1,1 +1,0 @@
-import{c as a,j as s,N as u,O as c}from"./index-BoNfHTYe.js";const i=({allowedRoles:t})=>{const e=a(r=>r.auth.user);return e?(Array.isArray(e.role)?e.role.some(r=>t.includes(r)):t.includes(e.role))?s.jsx(c,{}):s.jsx(u,{to:"/",replace:!0}):s.jsx(u,{to:"/",replace:!0})};export{i as default};
