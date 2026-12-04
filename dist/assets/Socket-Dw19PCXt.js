@@ -1,0 +1,1 @@
+import{l as t}from"./index-BLRFddlS.js";const o=t("http://localhost:5200",{transports:["websocket"],withCredentials:!0}),d=e=>{o.off("welcome"),o.off("pub_request_added"),o.off("adv_res_updated"),o.on("welcome",e),o.on("pub_request_added",e),o.on("adv_res_updated",e)};export{d as s};
