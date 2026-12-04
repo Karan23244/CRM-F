@@ -726,25 +726,29 @@ const PublisherPayoutData = () => {
         title: "Note",
         dataIndex: "note",
         key: "note",
+        width: 250,
+
         render: (text, record) => {
           const canEdit =
             user?.role === "publisher_manager" ||
             record.pub_name?.toLowerCase() === user?.username?.toLowerCase();
 
-          if (!canEdit) return <span>{text || "-"}</span>;
+          if (!canEdit) {
+            return <span>{text || "-"}</span>;
+          }
 
-          return isEditing(record) ? (
-            <span>{text}</span>
-          ) : (
+          return (
             <span
-              style={{ cursor: "pointer", color: text ? "inherit" : "gray" }}
-              onClick={() => {
-                setEditingKey(record.id);
-              }}>
+              style={{
+                cursor: "pointer",
+                color: text ? "inherit" : "#1677ff",
+              }}
+              onClick={() => setEditingKey(record.id)}>
               {text || "Click to add note"}
             </span>
           );
         },
+
         onCell: (record) => ({
           record,
           dataIndex: "note",
@@ -884,6 +888,11 @@ const PublisherPayoutData = () => {
         <StyledTable
           bordered
           className="w-full overflow-x-auto"
+          components={{
+            body: {
+              cell: EditableCell,
+            },
+          }}
           columns={getColumns(columnHeadingsAdv)}
           dataSource={processedData}
           rowKey="id"
